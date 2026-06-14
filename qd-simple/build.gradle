@@ -6,8 +6,8 @@ group = 'com.devexperts.qd'
 version = '3.352'
 
 java {
-    sourceCompatibility = JavaVersion.VERSION_21
-    targetCompatibility = JavaVersion.VERSION_21
+    sourceCompatibility = JavaVersion.VERSION_1_8
+    targetCompatibility = JavaVersion.VERSION_1_8
 }
 
 repositories {
@@ -15,15 +15,7 @@ repositories {
 }
 
 dependencies {
-    testImplementation 'org.openjdk.jmh:jmh-core:1.37'
-    testAnnotationProcessor 'org.openjdk.jmh:jmh-generator-annprocess:1.37'
     testImplementation 'junit:junit:4.13.2'
-}
-
-task jmh(type: JavaExec, dependsOn: testClasses) {
-    mainClass = 'org.openjdk.jmh.Main'
-    classpath = sourceSets.test.runtimeClasspath
-    args System.getProperty("jmh.args", "").split(" ") as List
 }
 
 compileJava {
@@ -32,7 +24,7 @@ compileJava {
 }
 
 compileTestJava {
-    options.compilerArgs += ['-Xlint:-options']
+    options.compilerArgs += ['-Xlint:-options', '-proc:none']
     options.failOnError = false
 }
 
