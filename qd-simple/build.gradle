@@ -1,0 +1,46 @@
+plugins {
+    id 'java'
+}
+
+group = 'com.devexperts.qd'
+version = '3.352'
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    testImplementation 'org.openjdk.jmh:jmh-core:1.37'
+    testAnnotationProcessor 'org.openjdk.jmh:jmh-generator-annprocess:1.37'
+    testImplementation 'junit:junit:4.13.2'
+}
+
+task jmh(type: JavaExec, dependsOn: testClasses) {
+    mainClass = 'org.openjdk.jmh.Main'
+    classpath = sourceSets.test.runtimeClasspath
+    args System.getProperty("jmh.args", "").split(" ") as List
+}
+
+compileJava {
+    options.compilerArgs += ['-Xlint:-options', '-proc:none']
+    options.failOnError = false
+}
+
+compileTestJava {
+    options.compilerArgs += ['-Xlint:-options']
+    options.failOnError = false
+}
+
+jar {
+    manifest {
+        attributes(
+            'Implementation-Title': 'QD Simple',
+            'Implementation-Version': version
+        )
+    }
+}
